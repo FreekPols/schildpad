@@ -31,24 +31,41 @@ _kleuren = dict(blauw="#1765bc", rood="#d43140", groen="#00865a",
 # 1 = rustig, 0.5 = half zo snel, 2 = dubbel zo snel.
 STANDAARD_TEMPO = 1
 
-
 class Schildpad:
     def __init__(self):
         self.x = self.y = self.hoek = 0
         self.inkt = _kleuren["blauw"]
         self.pen = True
         self.vormen = []
+        self.bewegingen = []
+        self.tijd = 0.35
+        self.snelheid(STANDAARD_TEMPO)
+
+    def snelheid(self, factor):
+        if not 0.1 <= factor <= 20:
+            raise ValueError("Kies een snelheid van 0.1 tot en met 20.")
+        self.tempo = factor
 
     def kleur(self, naam):
         if naam not in _kleuren:
             raise ValueError("Kies uit " + ", ".join(_kleuren))
         self.inkt = _kleuren[naam]
 
+    def _beweeg(self, soort, begin, eind, duur):
+        self.bewegingen.append(
+            f'<animateTransform attributeName="transform" type="{soort}" '
+            f'from="{begin}" to="{eind}" begin="{self.tijd:.6f}s" '
+            f'dur="{duur:.6f}s" fill="freeze"/>')
+        self.tijd += duur
+
     def links(self, graden):
+        self._beweeg("rotate", -self.hoek, -self.hoek-graden,
+                      max(0.18, abs(graden)/150)/self.tempo)
         self.hoek += graden
+        self.tijd += 0.15/self.tempo
 
     def rechts(self, graden):
-        self.hoek -= graden
+        self.links(-graden)
 
     def pen_omhoog(self):
         self.pen = False
@@ -60,24 +77,51 @@ class Schildpad:
         a = math.radians(self.hoek)
         x = self.x + afstand * math.cos(a)
         y = self.y - afstand * math.sin(a)
-        if self.pen:
-            self.vormen.append(f'<path d="M{self.x:.3f},{self.y:.3f} L{x:.3f},{y:.3f}" stroke="{self.inkt}"/>')
+        duur = max(0.12, abs(afstand)/55)/self.tempo
+        if self.pen and afstand:
+            self.vormen.append(
+                f'<line x1="{self.x:.4f}" y1="{self.y:.4f}" x2="{self.x:.4f}" y2="{self.y:.4f}" '
+                f'stroke="{self.inkt}" visibility="hidden">'
+                f'<set attributeName="visibility" to="visible" begin="{self.tijd:.6f}s" fill="freeze"/>'
+                f'<animate attributeName="x2" from="{self.x:.4f}" to="{x:.4f}" begin="{self.tijd:.6f}s" dur="{duur:.6f}s" fill="freeze"/>'
+                f'<animate attributeName="y2" from="{self.y:.4f}" to="{y:.4f}" begin="{self.tijd:.6f}s" dur="{duur:.6f}s" fill="freeze"/>'
+                '</line>')
+        self._beweeg("translate", f"{self.x:.4f} {self.y:.4f}", f"{x:.4f} {y:.4f}", duur)
         self.x, self.y = x, y
 
     def punt(self, maat=10):
-        self.vormen.append(f'<circle cx="{self.x:.3f}" cy="{self.y:.3f}" r="{abs(maat)/2:.3f}" fill="{self.inkt}"/>')
+        self.vormen.append(
+            f'<circle cx="{self.x:.4f}" cy="{self.y:.4f}" r="{abs(maat)/2:.4f}" fill="{self.inkt}" visibility="hidden">'
+            f'<set attributeName="visibility" to="visible" begin="{self.tijd:.6f}s" fill="freeze"/></circle>')
+        self.tijd += 0.22/self.tempo
 
     def cirkel(self, straal):
+        if not straal:
+            return
         a = math.radians(self.hoek)
         x, y = self.x - straal*math.sin(a), self.y - straal*math.cos(a)
+        duur = max(0.4, math.tau*abs(straal)/55)/self.tempo
+        draai = -360 if straal > 0 else 360
         if self.pen:
-            self.vormen.append(f'<circle cx="{x:.3f}" cy="{y:.3f}" r="{abs(straal):.3f}" stroke="{self.inkt}" fill="none"/>')
+            lengte = math.tau*abs(straal)
+            self.vormen.append(
+                f'<circle r="{abs(straal)}" transform="translate({x} {y}) rotate({-self.hoek + (90 if straal > 0 else -90)}) scale(1 {draai//360})" '
+                f'stroke="{self.inkt}" fill="none" stroke-dasharray="{lengte}" stroke-dashoffset="{lengte}" visibility="hidden">'
+                f'<set attributeName="visibility" to="visible" begin="{self.tijd:.6f}s" fill="freeze"/>'
+                f'<animate attributeName="stroke-dashoffset" from="{lengte}" to="0" begin="{self.tijd:.6f}s" dur="{duur:.6f}s" fill="freeze"/></circle>')
+        self._beweeg("orbit", f"0 {x} {y}", f"{draai} {x} {y}", duur)
 
     def tekening(self):
-        return ('<svg xmlns="http://www.w3.org/2000/svg" width="460" height="360" viewBox="-230 -180 460 360">'
+        import uuid
+        def animaties(soort):
+            return ''.join(b for b in self.bewegingen if f'type="{soort}"' in b)
+        baan = animaties("orbit").replace('type="orbit"', 'type="rotate"')
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" id="route-{uuid.uuid4().hex}" width="460" height="360" viewBox="-230 -180 460 360">'
                 '<rect x="-229" y="-179" width="458" height="358" rx="14" fill="#f6fafc" stroke="#bfd4de"/>'
                 '<g stroke-width="3" stroke-linecap="round">' + ''.join(self.vormen) +
-                f'</g><path transform="translate({self.x:.3f} {self.y:.3f}) rotate({-self.hoek})" d="M11 0L-7 -7L-4 0L-7 7Z" fill="#163548" stroke="white"/></svg>')
+                '</g><g>' + baan + '<g>' + animaties("translate") + '<g>' + animaties("rotate") +
+                '<path d="M11 0L-7 -7L-4 0L-7 7Z" fill="#163548" stroke="white"/></g></g></g></svg>')
+
 
 def _vertaal(code):
     woorden = tokenize.generate_tokens(io.StringIO(code).readline)
