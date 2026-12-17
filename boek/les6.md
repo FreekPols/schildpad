@@ -28,6 +28,9 @@ _kleuren = dict(blauw="#1765bc", rood="#d43140", groen="#00865a",
                 oranje="#ee7300", paars="#8037bc", roze="#de4084",
                 zwart="#182738", geel="#e1ae00", turquoise="#008c98")
 
+# 1 = rustig, 0.5 = half zo snel, 2 = dubbel zo snel.
+STANDAARD_TEMPO = 1
+
 class Schildpad:
     def __init__(self):
         self.x = self.y = self.hoek = 0
