@@ -13,12 +13,12 @@ project:
     - file: Docentenhandleiding.md
     - title: Lessen
       children:
-        - file: notebooks/les1.ipynb
-        - file: notebooks/les2.ipynb
-        - file: notebooks/les3.ipynb
-        - file: notebooks/les4.ipynb
-        - file: notebooks/les5.ipynb
-        - file: notebooks/les6.ipynb
+        - file: boek/les1.md
+        - file: boek/les2.md
+        - file: boek/les3.md
+        - file: boek/les4.md
+        - file: boek/les5.md
+        - file: boek/les6.md
 
   plugins: 
     - plugins/live/plugin.mjs
