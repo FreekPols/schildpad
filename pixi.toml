@@ -1,0 +1,13 @@
+[workspace]
+authors = ["FreekPols <c.f.j.pols@tudelft.nl>"]
+channels = ["conda-forge"]
+name = "schildpad"
+platforms = ["win-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+mystmd = ">=1.15.0,<2"
+python = "3.14.*"
+ipykernel = ">=7.4.0,<8"

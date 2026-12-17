@@ -1,0 +1,15 @@
+version: 1
+project:
+  title: Teken met Python
+  jupyter:
+    lite: true
+  toc:
+    - file: index.md
+    - file: les1.md
+    - file: les2.md
+    - file: les3.md
+    - file: les4.md
+    - file: les5.md
+    - file: les6.md
+site:
+  template: book-theme
