@@ -1,6 +1,6 @@
 // One dedicated worker per page. Termination also interrupts synchronous loops.
 function kernel() {
-  let py;
+  let py, shellReady=false;
   self.onmessage = async ({data:code}) => {
     const lines = [];
     try {
@@ -10,15 +10,43 @@ function kernel() {
         py = await loadPyodide({indexURL});
         py.runPython("import os; os.environ['MPLBACKEND']='Agg'");
       }
+      const magic=/^\s*%%[a-zA-Z_]\w*/.test(code);
+      const needsShell=magic || /\b(?:get_ipython|IPython)\b/.test(code);
+      const quiet={messageCallback:()=>{}};
+      if (!magic) await py.loadPackagesFromImports(code, quiet);
+      if (needsShell && !shellReady) {
+        await py.loadPackage('ipython',quiet);
+        py.runPython(`
+from IPython.core.interactiveshell import InteractiveShell as __LiveShell
+__live_shell = __LiveShell.instance(user_ns=globals())
+get_ipython = __live_shell.get_ipython
+`);
+        shellReady=true;
+      }
       py.setStdout({batched:s=>lines.push(s)});
       py.setStderr({batched:s=>lines.push(s)});
-      await py.loadPackagesFromImports(code);
       py.globals.set('__live_source',code);
       await py.runPythonAsync(`
 async def __live_execute(source):
     from pyodide.code import eval_code_async
+    from contextlib import nullcontext
     import sys, io, base64, json
-    value = await eval_code_async(source, globals=globals())
+    shell = globals().get('__live_shell')
+    context = nullcontext()
+    if shell is not None:
+        from IPython.utils.capture import capture_output
+        context = capture_output(stdout=False, stderr=False, display=True)
+        if source.lstrip().startswith('%%'):
+            source = shell.transform_cell(source.lstrip())
+    with context as captured:
+        value = await eval_code_async(source, globals=globals())
+    svg = []
+    if captured is not None:
+        for output in captured.outputs:
+            if 'image/svg+xml' in output.data:
+                svg.append(base64.b64encode(output.data['image/svg+xml'].encode()).decode())
+            elif 'text/plain' in output.data:
+                print(output.data['text/plain'])
     images = []
     if 'matplotlib.pyplot' in sys.modules:
         import matplotlib.pyplot as plt
@@ -27,12 +55,12 @@ async def __live_execute(source):
             plt.figure(num).savefig(buf, format='png', bbox_inches='tight')
             images.append(base64.b64encode(buf.getvalue()).decode())
             plt.close(num)
-    return json.dumps([repr(value) if value is not None and not images else '', images])
+    return json.dumps([repr(value) if value is not None and not images else '', images, svg])
 __live_result = await __live_execute(__live_source)
 `);
-      const [value, images] = JSON.parse(py.globals.get('__live_result'));
+      const [value, images, svg] = JSON.parse(py.globals.get('__live_result'));
       if (value) lines.push(value);
-      self.postMessage({lines,images});
+      self.postMessage({lines,images,svg});
     } catch (e) { self.postMessage({lines,error:String(e)}); }
   };
 }
@@ -146,7 +174,7 @@ function render({model,el}) {
       input.readOnly=run.disabled=reset.disabled=all.disabled=busy;
       code.style.display=active?'none':oldCode;
     },
-    show({lines=[],images=[],error:message}){
+    show({lines=[],images=[],svg=[],error:message}){
       if(message){
         status.textContent='Fout · eerdere uitvoer behouden';
         error.textContent=[...lines,message].join('\n'); return;
@@ -157,6 +185,10 @@ function render({model,el}) {
       if(lines.length){
         const pre=document.createElement('pre');pre.textContent=lines.join('\n');out.append(pre);
       }
+      // SVG stays in an image context. Never inject notebook markup into the DOM.
+      svg.forEach(data=>{
+        const img=new Image();img.alt='SVG-tekening';img.src='data:image/svg+xml;base64,'+data;out.append(img);
+      });
       images.forEach(data=>{
         const img=new Image();img.alt='Python-figuur';img.src='data:image/png;base64,'+data;out.append(img);
       });
