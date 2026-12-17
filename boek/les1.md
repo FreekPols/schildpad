@@ -193,7 +193,8 @@ Je schildpad kijkt omhoog. Welke draai laat hem naar rechts kijken?
 
 Kies wat je leuk vindt. Bouw verder in het tekenvak bij je keuze. Elk vak heeft al een begin.
 
-### A · Schatkaart
+::::{tab-set}
+:::{tab-item} Schatkaart
 
 Teken een route met vier rechte stukken en beide soorten bochten. Laat een ander de route met een vinger nalopen.
 
@@ -205,8 +206,8 @@ Teken een route met vier rechte stukken en beide soorten bochten. Laat een ander
 t.vooruit(50)
 t.links(90)
 ```
-
-### B · Pixeltrap
+:::
+:::{tab-item} Pixeltrap
 
 Teken drie even hoge treden. Eindig met de pijl naar rechts.
 
@@ -220,8 +221,8 @@ t.vooruit(30)
 t.rechts(90)
 t.vooruit(30)
 ```
-
-### C · Letterlab
+:::
+:::{tab-item} Letterlab
 
 Teken een grote L of U met alleen rechte lijnen. Laat een ander de letter raden.
 
@@ -234,5 +235,7 @@ t.rechts(90)
 t.vooruit(100)
 ```
 
+::: 
+::::
 **Laat zien** — Bewaar je code. Wijs één regel aan die je zelf hebt bedacht en leg uit wat die doet.
 

@@ -199,7 +199,8 @@ Als maat 20 is, hoe groot worden de stippen met maat + 10 en met maat * 2?
 
 Kies wat je leuk vindt. Bouw verder in het tekenvak bij je keuze. Elk vak heeft al een begin.
 
-### A · Stoplicht
+::::{tab-set}
+:::{tab-item} Stoplicht
 
 Zet rood, oranje en groen onder elkaar zonder verbindingslijn. Gebruik dezelfde variabele voor alle stippen.
 
@@ -214,8 +215,8 @@ t.rechts(90)
 t.kleur("rood")
 t.punt(maat)
 ```
-
-### B · Schietschijf
+:::
+:::{tab-item} Schietschijf
 
 Maak vier ringen met verschillende kleuren op dezelfde plek. Laat alle maten afhangen van één getal.
 
@@ -228,8 +229,8 @@ maat = 30
 t.kleur("blauw")
 t.punt(maat * 4)
 ```
-
-### C · Robotogen
+:::
+:::{tab-item} Robotogen
 
 Maak twee ogen met zwarte pupillen. Laat ze samen groeien als je de waarde van oog verandert.
 
@@ -244,6 +245,7 @@ t.punt(oog)
 t.kleur("zwart")
 t.punt(12)
 ```
-
+:::
+::::
 **Laat zien** — Bewaar je code. Wijs één regel aan die je zelf hebt bedacht en leg uit wat die doet.
 

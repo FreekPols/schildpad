@@ -199,7 +199,8 @@ Waarom staat t.punt(20) op dezelfde hoogte als als en anders?
 
 Kies wat je leuk vindt. Bouw verder in het tekenvak bij je keuze. Elk vak heeft al een begin.
 
-### A · Zoek de schat
+::::{tab-set}
+:::{tab-item} Zoek de schat
 
 Verstop één gouden stip tussen zeven blauwe. Laat iemand raden welke waarde van i je hebt gekozen.
 
@@ -215,8 +216,8 @@ voor i in bereik(8):
     t.punt(18)
     t.vooruit(26)
 ```
-
-### B · Bouw een brug
+:::
+:::{tab-item} Bouw een brug
 
 Teken tien stukken weg, maar laat in het midden één stuk open voor een boot. Na het gat moet de lijn weer doorgaan.
 
@@ -228,8 +229,8 @@ Teken tien stukken weg, maar laat in het midden één stuk open voor een boot. N
 voor i in bereik(10):
     t.vooruit(20)
 ```
-
-### C · Kralenketting
+:::
+:::{tab-item} Kralenketting
 
 Maak een ketting van acht kralen die om en om van kleur wisselen.
 
@@ -244,6 +245,7 @@ voor i in bereik(8):
     t.punt(22)
     t.vooruit(26)
 ```
-
+:::
+::::
 **Laat zien** — Bewaar je code. Wijs één regel aan die je zelf hebt bedacht en leg uit wat die doet.
 

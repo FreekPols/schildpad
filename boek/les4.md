@@ -195,7 +195,8 @@ Welke regel zorgt dat de spiraal uiteindelijk stopt? Leg uit hoe dat werkt.
 
 Kies wat je leuk vindt. Bouw verder in het tekenvak bij je keuze. Elk vak heeft al een begin.
 
-### A · Draaikolk
+::::{tab-set}
+:::{tab-item} Draaikolk
 
 Maak twee spiralen na elkaar in hetzelfde tekenvak door het vak twee keer uit te voeren met verschillende hoeken. Kies de mooiste en vertel waarom.
 
@@ -210,8 +211,8 @@ zolang afstand < 120:
     t.links(90)
     afstand = afstand + 4
 ```
-
-### B · Aftellen
+:::
+:::{tab-item} Aftellen
 
 Maak een rij krimpende stippen van 36 tot en met 6. Laat de maat telkens met 6 dalen.
 
@@ -227,8 +228,8 @@ zolang maat > 0:
     t.vooruit(34)
     maat = maat - 12
 ```
-
-### C · Zeepbellen
+:::
+:::{tab-item} Zeepbellen
 
 Teken steeds grotere cirkels die elkaar bij de pijl raken. De laatste straal moet precies 75 zijn.
 
@@ -242,6 +243,7 @@ zolang straal < 60:
     t.cirkel(straal)
     straal = straal + 15
 ```
-
+:::
+::::
 **Laat zien** — Bewaar je code. Wijs één regel aan die je zelf hebt bedacht en leg uit wat die doet.
 

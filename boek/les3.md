@@ -193,8 +193,8 @@ Welke twee dingen veranderen er als je hoeken van 3 naar 6 zet?
 ## Na het halfuur · Kies één opdracht
 
 Kies wat je leuk vindt. Bouw verder in het tekenvak bij je keuze. Elk vak heeft al een begin.
-
-### A · Bloem
+::::{tab-set}
+:::{tab-item} Bloem
 
 Teken acht ronde bloemblaadjes om één punt. Zet in het midden een gele stip.
 
@@ -207,8 +207,8 @@ t.kleur("roze")
 voor i in bereik(8):
     t.cirkel(35)
 ```
-
-### B · Ster
+:::
+:::{tab-item} Ster
 
 Teken een gesloten vijfpuntige ster met vijf gelijke lijnen. Geef elke punt een stip.
 
@@ -220,8 +220,8 @@ Teken een gesloten vijfpuntige ster met vijf gelijke lijnen. Geef elke punt een 
 voor i in bereik(5):
     t.vooruit(120)
 ```
-
-### C · Groeispurt
+:::
+:::{tab-item} Groeispurt
 
 Maak zes losse stippen op een rij die steeds groter worden. Gebruik i in de maat.
 
@@ -235,6 +235,7 @@ voor i in bereik(6):
     t.punt(5)
     t.vooruit(32)
 ```
-
+:::
+::::
 **Laat zien** — Bewaar je code. Wijs één regel aan die je zelf hebt bedacht en leg uit wat die doet.
 

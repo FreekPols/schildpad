@@ -199,7 +199,8 @@ Welke regel maakt je functie en welke regel gebruikt haar? Laat met twee verschi
 
 Kies wat je leuk vindt. Bouw verder in het tekenvak bij je keuze. Elk vak heeft al een begin.
 
-### A · Ontwerp een logo
+::::{tab-set}
+:::{tab-item} Ontwerp een logo
 
 Bouw een logo uit minstens drie stempels van verschillende grootte. Geef je functie een naam die bij je logo past.
 
@@ -214,8 +215,8 @@ functie stempel(maat):
 stempel(30)
 stempel(55)
 ```
-
-### B · Bouw een straat
+:::
+:::{tab-item} Bouw een straat
 
 Teken minstens drie huizen met één functie. Geef elk huis een eigen maat en een puntdak.
 
@@ -233,8 +234,8 @@ functie huis(maat):
 huis(40)
 huis(55)
 ```
-
-### C · Maak een sein
+:::
+:::{tab-item} Maak een sein
 
 Bedenk een code met korte en lange signalen. Laat een klasgenoot een bericht van vijf signalen natekenen of ontcijferen.
 
@@ -252,6 +253,7 @@ functie sein(lengte):
 sein(10)
 sein(30)
 ```
-
+:::
+::::
 **Laat zien** — Bewaar je code. Wijs één regel aan die je zelf hebt bedacht en leg uit wat die doet.
 
