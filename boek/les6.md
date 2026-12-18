@@ -257,3 +257,97 @@ sein(30)
 ::::
 **Laat zien** — Bewaar je code. Wijs één regel aan die je zelf hebt bedacht en leg uit wat die doet.
 
+
+
+--- 
+
+---
+
+
+
+## Je eerste programma
+Het startprogramma staat al voor je klaar. Je moet het alleen nog even opslaan onder een naam die je zelf snel herkent. Je mag ook meteen de naam van de schildpad veranderen als je dat wilt. Overal waar ikke staat mag je de naam van je schildpad neerzetten.
+
+```{code-cell} python
+import turtle
+
+ikke = turtle.Turtle()
+ikke.shape("turtle")
+
+wn = turtle.Screen()
+wn.bgcolor("white")
+
+ikke.forward(50)
+ikke.right(90)
+ikke.forward(50)
+ikke.right(90)
+```
+
+1.	Druk op F5 en kijk wat je schildpad doet. Begrijp je alle regels code die er staan? Probeer elke regel uit te leggen.
+Je schildpad is begonnen met het lopen/maken van een vierkant. 
+2.	Maak het vierkant voor hem af.
+3.	Laat je schildpad nu een mooie driehoek lopen.
+Bij het maken van een vierkant voer je steeds hetzelfde stukje uit. Je kunt dit ook sneller programmeren. Je doet dat met een for-loop. Je geeft in een for-loop aan hoe vaak die dat stukje moet herhalen. Python voert het stukje code onder de for-loop met vier spaties er tussen uit.
+
+```{code-cell} python
+for i in range(4):
+    ikke.forward(50)
+    ikke.right(90)
+```
+
+4.	Probeer het vierkant met de for-loop te maken.
+5.	Maak met behulp van een for-loop een cirkel.
+Je kunt je schildpad ook een kleur geven en tijdens het programma van kleur laten veranderen. `ikke.color("blue")` maakt je schildpad bijvoorbeeld blauw.
+6.	Zorg er voor dat het looppad van de schildpad mooie kleurtjes krijgt.
+Ook de dikte van het gelopen pad kun je veranderen. `ikke.pensize(3)` is een dikte van 3 pixels.
+7.	Maak je pad steeds dikker.
+
+##	Een schildpadden race
+We gaan twee schildpadden tegen elkaar laten racen. 
+1.	Maak daarvoor eerst een tweede schildpad aan.
+In het script maken we gebruik van twee modules: turtle en randint. Een module voegt extra mogelijkheden aan je programma toe, zoals in dit geval de functie randint. Ook staat eronder ‘while True:’. Dit is een oneindige loop. Zo lang waar ‘waar’ is, voert hij het stukje uit.
+
+```{code-cell} python
+import turtle
+from random import randint
+
+ikke = turtle.Turtle()
+ikke.shape("turtle")
+ikke.color("blue")
+ikke.pensize(3)
+ikke.setpos(0,10)
+
+turtle.speed(0)
+
+wn = turtle.Screen()
+wn.bgcolor("white")
+
+while True:
+    ikke.forward(randint(0,3))
+```
+
+2.	Laat de twee schildpadden tegen elkaar racen door ook voor je tweede schildpad een forward functie te maken.
+De randomgenerator is niet echt random. Elke keer als je het programma start, zal dezelfde volgorde gegeven worden. Om dit te veranderen kun je gebruik maken van seed() Deze kijkt naar de tijd en gebruikt dat getal om een nieuwe serie getallen (random dus) te produceren. Hiervoor heb je naast randint ook de library seed nodig.
+3.	Breid je script uit met een echte random generator.
+
+## Nog veel meer schildpad
+Je kunt nog veel meer tekenen en programmeren. Probeer het programma hiernaast eens. Je kunt alle getallen een voor een veranderen en kijken wat het doet. 
+
+```{code-cell} python
+import turtle
+wn = turtle.Screen()
+wn.bgcolor("lightgreen")
+tess = turtle.Turtle()
+tess.shape("turtle")
+tess.color("blue")
+
+tess.penup()                
+size = 5
+for i in range(35):
+   tess.stamp()             
+   size = size + 3    
+   tess.forward(size)
+   tess.right(24)   
+
+wn.mainloop()
+```
